@@ -1,0 +1,26 @@
+[
+  {
+    "stock": "NVDA",
+    "predicted": "UP",
+    "actual": "UP",
+    "correct": true
+  },
+  {
+    "stock": "AAPL",
+    "predicted": "DOWN",
+    "actual": "UP",
+    "correct": false
+  },
+  {
+    "stock": "AAPL",
+    "predicted": "UP",
+    "actual": "DOWN",
+    "correct": false
+  },
+  {
+    "stock": "NVDA",
+    "predicted": "DOWN",
+    "actual": "DOWN",
+    "correct": true
+  }
+]
