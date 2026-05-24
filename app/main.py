@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -6,6 +7,25 @@ import random
 
 from utils.agent import stock_agent
 from utils.backtest import save_prediction, get_accuracy
+
+# ---------------- PENDO SDK ----------------
+components.html("""
+<script>
+(function(apiKey){
+    (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+    v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+    o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+    y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+    z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+})('478ba254-a986-4099-ae9e-331bc2654ce9');
+
+pendo.initialize({
+    visitor: {
+        id: ''
+    }
+});
+</script>
+""", height=0, width=0)
 
 # ---------------- TITLE ----------------
 st.title("📊 Stock Decision Assistant AI")
