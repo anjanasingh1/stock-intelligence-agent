@@ -7,6 +7,7 @@ import random
 
 from utils.agent import stock_agent
 from utils.backtest import save_prediction, get_accuracy
+from utils.pendo import track as pendo_track
 
 # ---------------- PENDO SDK ----------------
 components.html("""
@@ -57,6 +58,14 @@ df = pd.DataFrame({
 latest_price = round(price[-1], 2)
 change_pct = round(((price[-1] - price[0]) / price[0]) * 100, 2)
 
+pendo_track("stock_analysis_performed", {
+    "stock_symbol": stock,
+    "latest_price": latest_price,
+    "change_pct": change_pct,
+    "days_analyzed": days,
+    "base_price": base,
+})
+
 # ---------------- CHART ----------------
 st.subheader(f"{stock} Trend")
 
@@ -75,6 +84,12 @@ st.subheader("📊 Model Reliability")
 
 accuracy, correct, total = get_accuracy()
 
+pendo_track("backtest_accuracy_retrieved", {
+    "accuracy_pct": accuracy,
+    "correct_count": correct,
+    "total_count": total,
+})
+
 st.write("Accuracy:", accuracy)
 st.write("Correct:", correct)
 st.write("Total:", total)
@@ -86,6 +101,15 @@ if st.button("Generate Insight"):
 
     result = stock_agent(stock, latest_price, change_pct)
 
+    pendo_track("ai_insight_generated", {
+        "stock_symbol": stock,
+        "latest_price": latest_price,
+        "change_pct": change_pct,
+        "model_accuracy": accuracy,
+        "correct_predictions": correct,
+        "total_predictions": total,
+    })
+
     st.write(result)
 
     # simulate prediction (MVP ONLY)
@@ -93,6 +117,17 @@ if st.button("Generate Insight"):
     actual = random.choice(["UP", "DOWN"])
 
     save_prediction(stock, predicted, actual)
+
+    updated_accuracy, updated_correct, updated_total = get_accuracy()
+
+    pendo_track("prediction_recorded", {
+        "stock_symbol": stock,
+        "predicted_direction": predicted,
+        "actual_direction": actual,
+        "is_correct": predicted == actual,
+        "cumulative_accuracy": updated_accuracy,
+        "total_predictions": updated_total,
+    })
 
     st.write("Prediction:", predicted)
     st.write("Actual:", actual)
