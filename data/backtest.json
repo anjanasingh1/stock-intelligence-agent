@@ -22,5 +22,35 @@
     "predicted": "DOWN",
     "actual": "DOWN",
     "correct": true
+  },
+  {
+    "stock": "MSFT",
+    "predicted": "UP",
+    "actual": "DOWN",
+    "correct": false
+  },
+  {
+    "stock": "MSFT",
+    "predicted": "DOWN",
+    "actual": "DOWN",
+    "correct": true
+  },
+  {
+    "stock": "NVDA",
+    "predicted": "DOWN",
+    "actual": "UP",
+    "correct": false
+  },
+  {
+    "stock": "GOOGL",
+    "predicted": "UP",
+    "actual": "UP",
+    "correct": true
+  },
+  {
+    "stock": "MSFT",
+    "predicted": "DOWN",
+    "actual": "DOWN",
+    "correct": true
   }
 ]

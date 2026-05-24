@@ -2,7 +2,20 @@ from utils.gemini import ask_gemini
 from utils.backtest import get_accuracy
 
 
-def stock_agent(stock, price, change_pct):
+def get_market_data(stock):
+    """
+    Temporary mock function.
+    Replace with real API later (Yahoo Finance / Alpha Vantage)
+    """
+    price = 100  # placeholder
+    change_pct = 1.2  # placeholder
+    return price, change_pct
+
+
+def stock_agent(stock):
+
+    # ✅ Fetch required inputs internally
+    price, change_pct = get_market_data(stock)
 
     accuracy, correct, total = get_accuracy()
 
@@ -27,4 +40,8 @@ def stock_agent(stock, price, change_pct):
     Keep response simple and investor friendly.
     """
 
-    return ask_gemini(prompt)
+    # If Gemini is used
+    try:
+        return ask_gemini(prompt)
+    except Exception:
+        return prompt
